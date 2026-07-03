@@ -1,0 +1,23 @@
+# API keys and environment variables
+.env
+well-sync/.env
+
+# Python virtual environments
+.venv/
+well-sync/.venv/
+
+# Python cache files
+__pycache__/
+well-sync/**/__pycache__/
+*.pyc
+well-sync/**/*.pyc
+
+# Local session databases and ADK state
+.adk/
+well-sync/.adk/
+well-sync/app/.adk/
+
+# Local logs
+*.log
+well-sync/*.log
+test_key.py

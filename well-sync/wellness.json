@@ -1,0 +1,41 @@
+{
+  "medications": [
+    {
+      "name": "Multivitamin",
+      "time": "morning",
+      "status": "pending"
+    },
+    {
+      "name": "Omega-3",
+      "time": "morning",
+      "status": "pending"
+    },
+    {
+      "name": "Calcium",
+      "time": "evening",
+      "status": "pending"
+    },
+    {
+      "name": "Lisinopril",
+      "time": "morning",
+      "status": "pending"
+    },
+    {
+      "name": "Lisinopril, 10 mg",
+      "time": "morning",
+      "status": "pending"
+    }
+  ],
+  "logs": [
+    {
+      "timestamp": "2026-07-03T08:30:00",
+      "category": "fitness",
+      "detail": "Ran 5km in 28 mins"
+    },
+    {
+      "timestamp": "2026-07-03T22:00:00",
+      "category": "symptom",
+      "detail": "Mild headache, drank water"
+    }
+  ]
+}

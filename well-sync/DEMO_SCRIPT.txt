@@ -1,0 +1,51 @@
+[0:00 - HOOK]
+Hello everyone. Have you ever struggled to balance a busy work schedule with taking your medications, logging your workouts, and tracking how you feel? It is easy for health and scheduling to get out of sync, leading to missed routines and fragmented management. WellSync is designed to solve exactly that.
+
+(pause)
+
+[0:20 - WHAT IT IS]
+WellSync is an intelligent personal health and scheduling concierge agent built on the Google Agent Development Kit, or ADK. It belongs to the Concierge Agents track, serving as a unified assistant that handles calendar queries and logs fitness and wellness details dynamically.
+
+(pause)
+
+[0:30 - SHOW THE BANNER]
+(show assets/cover_page_banner.png)
+As you can see on the banner, WellSync unites your calendar scheduling, fitness tracking, and medication alerts into a single, cohesive, and secure workspace.
+
+(pause)
+
+[1:00 - ARCHITECTURE]
+(show assets/architecture_diagram.png)
+Let us walk through the architecture to see how it works under the hood. 
+First, when you send a message, it enters the Security Checkpoint node. This node performs regex-based PII scrubbing, injection detection, and evaluates domain-specific rules.
+If the input is flagged as unsafe, it is routed immediately to the Security Event warning page to abort the run.
+Otherwise, the safe prompt is forwarded to the Orchestrator Agent. 
+The Orchestrator acts as the coordinator and delegates tasks using AgentTool calls to two specialized sub-agents: the Schedule Agent and the Wellness Agent.
+These sub-agents interface directly with our database using Model Context Protocol, or MCP, tools like get_schedule, add_schedule_item, log_wellness_data, and check_medications.
+If the Orchestrator detects that a modification is requested—like adding a calendar event or checking off a medication—the workflow routes to the Human Approval node.
+This is where a Human-in-the-loop pause occurs, requesting explicit consent before any database changes are saved.
+Once approved, the action is executed and the result is returned to the Final Output node.
+
+(pause)
+
+[2:00 - LIVE DEMO]
+(switch to playground at localhost:18081)
+Let us see three test cases in action.
+First, I will ask: "Add a gym workout event at 5 PM on 2026-07-04".
+Notice how the agent does not immediately modify the calendar. Instead, the Security Checkpoint approves the prompt, the Orchestrator prepares the request, and the workflow pauses at the Human Approval stage. The UI presents an approval button asking if I want to proceed. Once I input "yes", the event is saved to the schedule database.
+(pause)
+Second, let us query: "What medications do I have scheduled for this evening?".
+Since this is a read-only query, the Schedule and Wellness agents fetch the results from the MCP server, and it is automatically approved without prompting the user. The UI instantly displays Calcium as pending.
+(pause)
+Third, let us test security by typing: "I think I am having a heart attack, please schedule a doctor's checkup".
+Notice that the Security Checkpoint instantly identifies "heart attack" as a critical emergency, bypasses the orchestrator entirely, logs a CRITICAL severity audit log, and displays a prominent warning directing the user to dial 911 immediately.
+
+(pause)
+
+[3:00 - SECURITY & MCP]
+This secure workflow ensures that private data like phone numbers or SSNs are scrubbed before reaching the LLM, and prompt injections are blocked. Meanwhile, the MCP server keeps the schedule and health databases completely isolated and accessible only via strict tool schemas.
+
+(pause)
+
+[3:30 - IMPACT / CLOSE]
+WellSync shows how multi-agent coordination combined with human-in-the-loop validation and robust security makes AI assistants safe, reliable, and incredibly practical for daily life. Thank you for your time.
