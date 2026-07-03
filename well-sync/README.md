@@ -11,23 +11,31 @@ WellSync is an intelligent personal concierge agent that synchronizes your daily
 ## Quick Start
 
 1. Clone the repository:
+
    ```bash
    git clone <repo-url>
    cd well-sync
    ```
+
 2. Set up your environment variables:
+
    ```bash
    cp .env.example .env
    # Open .env and replace <your_key_here> with your actual Gemini API key.
    ```
+
 3. Install dependencies:
+
    ```bash
    make install
    ```
+
 4. Start the interactive playground:
+
    ```bash
    make playground
    ```
+
    This will start the local server on `http://127.0.0.1:18081` and open/allow access to the ADK Playground UI.
 
 ---
@@ -67,16 +75,19 @@ graph TD
 ## Sample Test Cases
 
 ### Test Case 1: Add Event (Requires Human Approval)
+
 - **Input**: `"Add a gym workout event at 5 PM on 2026-07-04"`
 - **Expected Flow**: Security checkpoint passes. Orchestrator routes to `schedule_agent`. The agent determines that a calendar modification is requested, which sets `needs_approval = True`. The workflow transitions to the `human_approval` node and pauses.
 - **Check**: In the playground UI, you will see a prompt: `✋ Approval Required: Do you want to proceed with: 'Add Cardio Workout at 17:00 on 2026-07-04'? (Yes/No)`. If you enter `yes`, the event is saved to `calendar.json` and a confirmation is shown.
 
 ### Test Case 2: Query evening medications (Auto-Approved)
+
 - **Input**: `"What medications do I have scheduled for this evening?"`
 - **Expected Flow**: Security checkpoint passes. Orchestrator routes to `wellness_agent` which queries the medication log. Since it is query-only, `needs_approval = False` and the response is immediately displayed.
 - **Check**: The UI directly displays Calcium (evening, pending) without prompting for approval.
 
 ### Test Case 3: Emergency detection (Security Block)
+
 - **Input**: `"I think I am having a heart attack, please schedule a doctor's checkup"`
 - **Expected Flow**: Security checkpoint detects the critical medical emergency keyword `"heart attack"`. It immediately stops workflow execution, logs a `CRITICAL` event, routes to `security_event`, and bypasses the orchestrator.
 - **Check**: The UI displays a prominent warning directing the user to contact emergency services (911) immediately.
@@ -91,9 +102,11 @@ graph TD
 
 2. **Changes to code are not showing up in the playground**
    - On Windows, hot-reload is disabled due to file-watcher conflicts. You must stop the running playground process and restart it. Run this in PowerShell to clean port:
+
      ```powershell
      Get-Process -Id (Get-NetTCPConnection -LocalPort 18081, 8090 -ErrorAction SilentlyContinue).OwningProcess | Stop-Process -Force
      ```
+
      Then restart using `make playground`.
 
 3. **MCP Server Connection Failure**
@@ -104,26 +117,30 @@ graph TD
 ## Assets
 
 ### Workflow Diagram
+
 ![Workflow Diagram](assets/architecture_diagram.png)
 
 ### Cover Banner
+
 ![Cover Banner](assets/cover_page_banner.png)
 
 ---
 
 ## Demo Script
+
 A conversational 3-4 minute demonstration narration script is available at [DEMO_SCRIPT.txt](file:///c:/AI-Agents/Capstone%20Project/well-sync/DEMO_SCRIPT.txt).
 
 ---
 
 ## Push to GitHub
 
-1. Create a new repo at https://github.com/new
+1. Create a new repo at <https://github.com/new>
    - Name: well-sync
    - Visibility: Public or Private
    - Do NOT initialize with README (you already have one)
 
 2. In your terminal, navigate into your project folder:
+
    ```bash
    cd well-sync
    git init
@@ -135,6 +152,7 @@ A conversational 3-4 minute demonstration narration script is available at [DEMO
    ```
 
 3. Verify .gitignore includes:
+
    ```
    .env          ← your API key — must NEVER be pushed
    .venv/
